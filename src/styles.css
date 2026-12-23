@@ -1,28 +1,64 @@
 /* Tailwind v4: ერთი @import საკმარისია ძველი @tailwind დირექტივების ნაცვლად */
-@import "tailwindcss";
+@import 'tailwindcss';
 
-@keyframes drawer-left-in {
-  from { transform: translateX(-100%); }
-  to { transform: translateX(0); }
+body {
+  background-color: #f9f9f9;
 }
 
-@keyframes drawer-left-out {
-  from { transform: translateX(0); }
-  to { transform: translateX(-100%); }
+@keyframes drawer-enter-from-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
-@keyframes drawer-right-in {
-  from { transform: translateX(100%); }
-  to { transform: translateX(0); }
+@keyframes drawer-exit-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
 }
 
-@keyframes drawer-right-out {
-  from { transform: translateX(0); }
-  to { transform: translateX(100%); }
+@keyframes drawer-enter-from-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
-.drawer-left-in { animation: drawer-left-in 500ms ease-out both; }
-.drawer-left-out { animation: drawer-left-out 500ms ease-in both; }
-.drawer-right-in { animation: drawer-right-in 500ms ease-out both; }
-.drawer-right-out { animation: drawer-right-out 500ms ease-in both; }
+@keyframes drawer-exit-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
 
+.drawer-enter-from-left {
+  animation: drawer-enter-from-left 500ms ease-out both;
+}
+.drawer-exit-left {
+  animation: drawer-exit-left 500ms ease-in both;
+}
+.drawer-enter-from-right {
+  animation: drawer-enter-from-right 500ms ease-out both;
+}
+.drawer-exit-right {
+  animation: drawer-exit-right 500ms ease-in both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .drawer-enter-from-left,
+  .drawer-exit-left,
+  .drawer-enter-from-right,
+  .drawer-exit-right {
+    animation-duration: 1ms;
+  }
+}

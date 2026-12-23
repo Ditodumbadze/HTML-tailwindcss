@@ -1,0 +1,38 @@
+<div class="h-full px-2 py-4">
+  <div class="flex flex-row">
+    <div class="basis-1/3">
+      <button
+        type="button"
+        (click)="modalService.close()"
+        aria-label="პარამეტრების პანელის დახურვა"
+        class="flex flex-row rounded-2xl inset-shadow-sm gap-1.5 px-2 py-4 focus-visible:outline-2"
+      >
+        <svg
+          aria-hidden="true"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="size-6"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M10.5 6h9.75M10.5 6a1.5 1.5 0 1 1-3 0m3 0a1.5 1.5 0 1 0-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 0 1-3 0m3 0a1.5 1.5 0 0 0-3 0m-9.75 0h9.75"
+          />
+        </svg>
+        დახურვა
+      </button>
+    </div>
+    <div class="basis-1/2">
+      <h2 class="font-bold truncate px-2 py-4">პარამეტრების მართვა</h2>
+    </div>
+  </div>
+  <div class="place-content-center items-center justify-center w-full h-full">
+    <!-- კონტენტენტი -->
+
+    <h3 class="font-bold text-red-300 text-center">პარამეტრები ჯერ არ არის დამატებული</h3>
+
+    <!-- კონტენტენტი -->
+  </div>
+</div>

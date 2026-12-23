@@ -1,13 +1,11 @@
 import { Component } from '@angular/core';
-import { Settings } from '../settings/settings';
-import { User } from '../user/user';
-import { Mobail } from '../mobail/mobail';
+import { HeaderActions } from './header-actions';
 import { Logo } from './logo/logo';
-import { Search } from './search/search';
+import { SearchField } from './search/search-field';
 
 @Component({
-  imports: [Mobail, Logo, Search, User, Settings],
+  imports: [HeaderActions, Logo, SearchField],
   selector: 'header[app-header]',
   templateUrl: './header.html',
 })
-export class Header {}
+export class AppHeader {}

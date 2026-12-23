@@ -1,0 +1,56 @@
+@switch (modalService.activeOverlay()) {
+  @case ('navigation') {
+    <div
+      app-mobile-navigation-panel
+      role="dialog"
+      aria-modal="true"
+      aria-label="მთავარი მენიუ"
+      (click)="$event.stopPropagation()"
+      animate.enter="drawer-enter-from-left"
+      animate.leave="drawer-exit-left"
+      class="absolute left-0 h-full w-4/5 bg-white shadow-xl"
+    ></div>
+  }
+  @case ('messages') {
+    <div
+      app-messages-panel
+      role="dialog"
+      aria-modal="true"
+      aria-label="მიმოწერა"
+      (click)="$event.stopPropagation()"
+      class="w-5/6 max-w-lg max-h-5/6 overflow-y-auto rounded-2xl bg-white py-4 shadow-xl"
+    ></div>
+  }
+  @case ('notifications') {
+    <div
+      app-notifications-panel
+      role="dialog"
+      aria-modal="true"
+      aria-label="შეტყობინებები"
+      (click)="$event.stopPropagation()"
+      class="w-5/6 max-w-lg max-h-5/6 overflow-y-auto rounded-2xl bg-white py-4 shadow-xl"
+    ></div>
+  }
+  @case ('profile') {
+    <div
+      app-profile-panel
+      role="dialog"
+      aria-modal="true"
+      aria-label="მომხმარებლის პროფილი"
+      (click)="$event.stopPropagation()"
+      class="w-5/6 max-w-lg max-h-5/6 overflow-y-auto rounded-2xl bg-white py-4 shadow-xl"
+    ></div>
+  }
+  @case ('settings') {
+    <div
+      app-settings-panel
+      role="dialog"
+      aria-modal="true"
+      aria-label="პარამეტრების მართვა"
+      (click)="$event.stopPropagation()"
+      animate.enter="drawer-enter-from-right"
+      animate.leave="drawer-exit-right"
+      class="absolute right-0 h-full w-2/5 bg-white shadow-xl max-md:w-4/5"
+    ></div>
+  }
+}

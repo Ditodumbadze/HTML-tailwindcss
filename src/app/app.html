@@ -1,11 +1,10 @@
+<header app-header></header>
 
-  <header app-header></header>
-  <nav app-nav class="m-2.5 max-md:hidden bg-white border border-indigo-50 rounded-xl shadow-md px-2.5 py-2.5 h-96 w-3xs"></nav>
+<section app-dashboard-content></section>
 
-  
 <div
-  app-L-R-Modal
-  (click)="lroms.close()"
-  [style.pointer-events]="lroms.activeModal() ? 'auto' : 'none'"
-  class="fixed inset-0 z-50">
-</div>
+  app-modal-overlay
+  (click)="modalService.close()"
+  [style.pointer-events]="modalService.activeOverlay() ? 'auto' : 'none'"
+  class="fixed inset-0 z-50 flex items-center justify-center"
+></div>

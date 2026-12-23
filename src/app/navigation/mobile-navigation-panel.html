@@ -1,0 +1,38 @@
+<div class="relative flex-col h-full px-2 py-4">
+  <div class="flex flex-row-reverse">
+    <div class="basis-1/3 space-y-reverse">
+      <button
+        type="button"
+        (click)="modalService.close()"
+        aria-label="მთავარი მენიუს დახურვა"
+        class="flex flex-row rounded-2xl inset-shadow-sm gap-1.5 px-2 py-4 focus-visible:outline-2"
+      >
+        დახურვა
+        <svg
+          aria-hidden="true"
+          fill="none"
+          viewBox="0 0 24 24"
+          stroke-width="1.5"
+          stroke="currentColor"
+          class="size-6"
+        >
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            d="M3.75 12h16.5m-16.5 3.75h16.5M3.75 19.5h16.5M5.625 4.5h12.75a1.875 1.875 0 0 1 0 3.75H5.625a1.875 1.875 0 0 1 0-3.75Z"
+          />
+        </svg>
+      </button>
+    </div>
+    <div class="basis-1/2">
+      <h2 class="font-bold truncate px-2 py-4">მთავარი მენიუ</h2>
+    </div>
+  </div>
+  <div class="place-content-center items-center justify-center w-full h-full">
+    <!-- კონტენტენტი -->
+
+    <nav app-navigation-menu></nav>
+
+    <!-- კონტენტენტი -->
+  </div>
+</div>

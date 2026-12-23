@@ -1,17 +1,22 @@
-import { Component, computed, inject, signal } from '@angular/core';
-import { Nav } from './nav/nav';
-import { Header } from './header/header';
-import { LeftRightModal } from './mobail/left-right-modal/left-right-modal';
-import { LROMS } from './mobail/left-right-modal/LROMS';
-
+import { Component, HostListener, inject } from '@angular/core';
+import { AppHeader } from './header/header';
+import { ModalOverlay } from './modal/modal-overlay';
+import { ModalService } from './services/modal.service';
+import { DashboardContent } from './dashboard/dashboard-content';
 
 @Component({
-  imports: [ Header, Nav, LeftRightModal],
+  imports: [AppHeader, DashboardContent, ModalOverlay],
   selector: 'app-root',
   styleUrl: './app.css',
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('HTML-tailwindcss');
-   lroms = inject(LROMS)
+  readonly modalService = inject(ModalService);
+
+  @HostListener('document:keydown.escape')
+  closeOverlayOnEscape(): void {
+    if (this.modalService.activeOverlay() !== null) {
+      this.modalService.close();
+    }
+  }
 }

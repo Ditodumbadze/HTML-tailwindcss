@@ -1,0 +1,8 @@
+@if (codeEditorService.mode() === 'editing') {
+  <div app-code-editor-panel (click)="codeEditorService.cancelEditing()"></div>
+} @else {
+  <nav
+    app-navigation-menu
+    class="m-2.5 max-md:hidden bg-white border border-indigo-50 rounded-xl shadow-md px-2.5 py-2.5 h-96 w-3xs"
+  ></nav>
+}
