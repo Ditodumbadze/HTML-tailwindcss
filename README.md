@@ -1,59 +1,66 @@
-# HTMLTailwindcss
+# ადაპტირებადი Dashboard ინტერფეისი
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.2.6.
+ეს სასწავლო frontend პროექტი Angular-სა და Tailwind CSS-ის გამოყენებით შექმნილი, კომპონენტებად დაყოფილი dashboard ინტერფეისია. პროექტის მთავარი მიზანია ხელახლა გამოყენებადი კომპონენტების, სხვადასხვა ეკრანის ზომაზე მორგებული განლაგებისა და ინტერაქტიული გვერდითი მენიუების შექმნის პრაქტიკა.
 
-## Development server
+## ამჟამად არსებული ფუნქციები
 
-To start a local development server, run:
+- ადაპტირებადი ზედა პანელი ლოგოს, ძიების ველის, პროფილის ხატულასა და პარამეტრების ღილაკით.
+- გვერდითი ნავიგაციის პანელი desktop ეკრანებისთვის და მობილური მენიუ.
+- პარამეტრების გვერდითი პანელი გახსნისა და დახურვის ანიმაციით.
+- მენიუებისა და პანელების საერთო მდგომარეობის მართვა Angular signals-ით.
+- დამოუკიდებელ Angular კომპონენტებად ორგანიზებული ინტერფეისი.
 
-```bash
-ng serve
-```
+## გამოყენებული ტექნოლოგიები
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Angular 22
+- TypeScript
+- Tailwind CSS 4
+- Angular signals — პანელების მდგომარეობის სამართავად
+- Lucide Angular — პროექტში დამატებული ხატულების ბიბლიოთეკა
 
-## Code scaffolding
+## პროექტის გაშვება
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+დააყენეთ დამოკიდებულებები და გაუშვით განვითარების სერვერი:
 
 ```bash
-ng build
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+გახსენით [http://localhost:4200](http://localhost:4200). წყაროს ფაილებში ცვლილებისას განვითარების სერვერი აპლიკაციას ავტომატურად განაახლებს.
 
-## Running unit tests
+## ხელმისაწვდომი ბრძანებები
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+| ბრძანება | აღწერა |
+| --- | --- |
+| `npm start` | განვითარების ლოკალური სერვერის გაშვება. |
+| `npm run build` | წარმოებისთვის ოპტიმიზებული ვერსიის შექმნა `dist/` საქაღალდეში. |
+| `npm test -- --watch=false` | ერთჯერადად unit ტესტების გაშვება. |
 
-```bash
-ng test
+## პროექტის სტრუქტურა
+
+```text
+src/
+├── app/
+│   ├── header/       # ზედა პანელი, ლოგო და ძიების კომპონენტები
+│   ├── mobail/       # მობილური მენიუ და საერთო გვერდითი პანელები
+│   ├── nav/          # ნავიგაციის გვერდითი პანელი
+│   ├── settings/     # პარამეტრების ღილაკი
+│   └── user/         # პროფილის, შესვლისა და რეგისტრაციის კომპონენტები
+├── index.html
+└── styles.css        # Tailwind-ის იმპორტი და პანელების ანიმაციები
 ```
 
-## Running end-to-end tests
+## პროექტის მიმდინარე მდგომარეობა
 
-For end-to-end (e2e) testing, run:
+პროექტი საწყის ეტაპზე მყოფი UI პროტოტიპია. შექმნილია ზედა პანელი, ნავიგაციის განლაგება და ანიმაციიანი მობილური მენიუსა და პარამეტრების პანელები. ძიება, პროფილის მოქმედებები, შესვლისა და რეგისტრაციის პროცესები და ნავიგაციის რეალური შიგთავსი ამ ეტაპზე მხოლოდ placeholder-ებია. პროექტს ჯერ არ აქვს backend ან მონაცემების შენახვის ფუნქცია.
 
-```bash
-ng e2e
-```
+არსებული საწყისი unit ტესტი კვლავ Angular-ის საწყისი მისალმების სათაურს ეძებს, ამიტომ ამჟამად ერთი ტესტი ჩავარდნილია და საჭიროა მისი მორგება პროექტის არსებულ ინტერფეისზე.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## სამომავლო გაუმჯობესებები
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- ძიებისა და ნავიგაციის რეალურ შიგთავსთან დაკავშირება.
+- ავტორიზაციისა და პროფილის მოქმედებების დამატება და შემოწმება.
+- ხელმისაწვდომობის გაუმჯობესება: შესაბამისი aria-აღწერები, კლავიატურით მართვა და ფოკუსის კონტროლი.
+- პარამეტრების ფუნქციონალის დამატება და საჭიროების შემთხვევაში მათი შენახვა.
+- კომპონენტებისთვის პროექტის რეალურ ქცევაზე მორგებული ტესტების დამატება.

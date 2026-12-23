@@ -1,3 +1,28 @@
-/* You can add global styles to this file, and also import other style files */
+/* Tailwind v4: ერთი @import საკმარისია ძველი @tailwind დირექტივების ნაცვლად */
+@import "tailwindcss";
 
-@import 'tailwindcss';
+@keyframes drawer-left-in {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes drawer-left-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(-100%); }
+}
+
+@keyframes drawer-right-in {
+  from { transform: translateX(100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes drawer-right-out {
+  from { transform: translateX(0); }
+  to { transform: translateX(100%); }
+}
+
+.drawer-left-in { animation: drawer-left-in 500ms ease-out both; }
+.drawer-left-out { animation: drawer-left-out 500ms ease-in both; }
+.drawer-right-in { animation: drawer-right-in 500ms ease-out both; }
+.drawer-right-out { animation: drawer-right-out 500ms ease-in both; }
+
